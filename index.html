@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="fa" data-season="winter">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef3f9;
+      --fg: #141619;
+      --muted: #5d6470;
+      --subtle: rgba(20, 22, 25, 0.36);
+      --faint: rgba(20, 22, 25, 0.1);
+      --control-bg: rgba(20, 22, 25, 0.045);
+      --control-bg-hover: rgba(20, 22, 25, 0.09);
+      --border: rgba(20, 22, 25, 0.09);
+      --accent: #2f65a3;
+      --accent-fg: #f7fbff;
+      --accent-soft: rgba(47, 101, 163, 0.14);
+      --weekend: #9e5b5b;
+      --glow: rgba(82, 146, 224, 0.3);
+    }
+
+    /* Seasonal palettes — Light */
+    :root[data-season="spring"] {
+      --bg: #f6f8f5;
+      --accent: #4c7c59;
+      --accent-fg: #f6faf7;
+      --accent-soft: rgba(76, 124, 89, 0.13);
+      --glow: rgba(126, 178, 136, 0.22);
+    }
+
+    :root[data-season="summer"] {
+      --bg: #f9f7f2;
+      --accent: #a6762c;
+      --accent-fg: #fffcf5;
+      --accent-soft: rgba(166, 118, 44, 0.14);
+      --glow: rgba(226, 184, 102, 0.24);
+    }
+
+    :root[data-season="autumn"] {
+      --bg: #f8f5f2;
+      --accent: #9c563a;
+      --accent-fg: #fdf7f4;
+      --accent-soft: rgba(156, 86, 58, 0.14);
+      --glow: rgba(212, 132, 92, 0.22);
+    }
+
+    :root[data-season="winter"] {
+      --bg: #eef3f9;
+      --accent: #2f65a3;
+      --accent-fg: #f7fbff;
+      --accent-soft: rgba(47, 101, 163, 0.14);
+      --glow: rgba(82, 146, 224, 0.3);
+    }
+
+    /* Dark base */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #080d16;
+        --fg: #f1f3f5;
+        --muted: #8f96a0;
+        --subtle: rgba(241, 243, 245, 0.36);
+        --faint: rgba(241, 243, 245, 0.09);
+        --control-bg: rgba(241, 243, 245, 0.06);
+        --control-bg-hover: rgba(241, 243, 245, 0.12);
+        --border: rgba(241, 243, 245, 0.11);
+        --weekend: #c98686;
+      }
+
+      :root:not([data-theme="light"])[data-season="spring"] {
+        --bg: #0c100d;
+        --accent: #7db48b;
+        --accent-fg: #0c140e;
+        --accent-soft: rgba(125, 180, 139, 0.16);
+        --glow: rgba(102, 164, 118, 0.16);
+      }
+
+      :root:not([data-theme="light"])[data-season="summer"] {
+        --bg: #110f0b;
+        --accent: #d9aa5b;
+        --accent-fg: #181207;
+        --accent-soft: rgba(217, 170, 91, 0.16);
+        --glow: rgba(217, 168, 82, 0.14);
+      }
+
+      :root:not([data-theme="light"])[data-season="autumn"] {
+        --bg: #110d0b;
+        --accent: #d18666;
+        --accent-fg: #190e09;
+        --accent-soft: rgba(209, 134, 102, 0.16);
+        --glow: rgba(204, 118, 78, 0.15);
+      }
+
+      :root:not([data-theme="light"])[data-season="winter"] {
+        --bg: #080d16;
+        --accent: #72a9eb;
+        --accent-fg: #07101c;
+        --accent-soft: rgba(114, 169, 235, 0.19);
+        --glow: rgba(66, 132, 220, 0.26);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080d16;
+      --fg: #f1f3f5;
+      --muted: #8f96a0;
+      --subtle: rgba(241, 243, 245, 0.36);
+      --faint: rgba(241, 243, 245, 0.09);
+      --control-bg: rgba(241, 243, 245, 0.06);
+      --control-bg-hover: rgba(241, 243, 245, 0.12);
+      --border: rgba(241, 243, 245, 0.11);
+      --weekend: #c98686;
+    }
+
+    :root[data-theme="dark"][data-season="spring"] {
+      --bg: #0c100d;
+      --accent: #7db48b;
+      --accent-fg: #0c140e;
+      --accent-soft: rgba(125, 180, 139, 0.16);
+      --glow: rgba(102, 164, 118, 0.16);
+    }
+
+    :root[data-theme="dark"][data-season="summer"] {
+      --bg: #110f0b;
+      --accent: #d9aa5b;
+      --accent-fg: #181207;
+      --accent-soft: rgba(217, 170, 91, 0.16);
+      --glow: rgba(217, 168, 82, 0.14);
+    }
+
+    :root[data-theme="dark"][data-season="autumn"] {
+      --bg: #110d0b;
+      --accent: #d18666;
+      --accent-fg: #190e09;
+      --accent-soft: rgba(209, 134, 102, 0.16);
+      --glow: rgba(204, 118, 78, 0.15);
+    }
+
+    :root[data-theme="dark"][data-season="winter"] {
+      --bg: #080d16;
+      --accent: #72a9eb;
+      --accent-fg: #07101c;
+      --accent-soft: rgba(114, 169, 235, 0.19);
+      --glow: rgba(66, 132, 220, 0.26);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(70vmax 50vmax at 50% 22%, var(--glow), transparent 72%),
+        var(--bg);
+      color: var(--fg);
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Geeza Pro", "Tahoma", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 3.5vh, 2.5rem) clamp(0.9rem, 3vw, 1.5rem) clamp(3.2rem, 7vh, 4rem);
+      overflow-x: hidden;
+      user-select: none;
+      transition: background-color 300ms ease, color 200ms ease;
+    }
+
+    /* Ultra-lightweight GPU-composited 3D stage (zero external WebGL library) */
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    #bg-canvas {
+      width: min(92vmin, 680px);
+      height: min(92vmin, 680px);
+      filter: blur(2.6px);
+      opacity: 0.92;
+      will-change: transform;
+      transform: perspective(1000px) rotateX(8deg) rotateY(0deg) translate3d(0, 0, 0);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 24rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.2rem, 3vh, 1.9rem);
+      text-align: center;
+    }
+
+    .clock-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.6rem, 1.6vh, 0.95rem);
+    }
+
+    .time {
+      display: inline-flex;
+      align-items: baseline;
+      direction: ltr;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(3.4rem, 13.5vw, 8.2rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .colon {
+      color: var(--subtle);
+      margin: 0 0.05em;
+      transform: translateY(-0.07em);
+    }
+
+    .seconds {
+      font-size: 0.3em;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-left: 0.22em;
+      min-width: 1.9ch;
+      text-align: left;
+    }
+
+    .period {
+      font-size: 0.16em;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-left: 0.38em;
+      text-transform: uppercase;
+      align-self: flex-start;
+      margin-top: 0.85em;
+    }
+
+    .dates {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.36rem;
+    }
+
+    .date-primary {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 500;
+      color: var(--fg);
+      opacity: 0.9;
+      letter-spacing: 0;
+    }
+
+    .date-primary.is-en {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .date-primary .sep,
+    .date-secondary .sep {
+      color: var(--subtle);
+      margin: 0 0.5em;
+    }
+
+    .date-secondary {
+      font-size: clamp(0.74rem, 1.5vw, 0.84rem);
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      direction: ltr;
+    }
+
+    /* Lightweight translucent calendar panel */
+    .calendar {
+      width: 100%;
+      max-width: 20.5rem;
+      padding: 1.05rem 1.1rem 1rem;
+      border: 1px solid var(--faint);
+      border-radius: 1rem;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.25rem;
+    }
+
+    .cal-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--fg);
+      opacity: 0.92;
+    }
+
+    .calendar.is-en .cal-title {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .season-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+
+    .calendar.is-en .season-pill {
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .season-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .season-pill:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.2rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .cal-weekday {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--subtle);
+      width: 2.15rem;
+      text-align: center;
+      padding-bottom: 0.15rem;
+    }
+
+    .calendar.is-en .cal-weekday {
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cal-weekday.is-friday {
+      color: var(--weekend);
+      opacity: 0.8;
+    }
+
+    .cal-day {
+      width: 2.15rem;
+      height: 2.15rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calendar.is-en .cal-day {
+      font-size: 0.78rem;
+    }
+
+    .cal-day.is-friday {
+      color: var(--weekend);
+      opacity: 0.85;
+    }
+
+    .cal-day.is-today {
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    .cal-day.is-empty {
+      visibility: hidden;
+    }
+
+    .controls {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.1rem;
+      z-index: 2;
+      display: flex;
+      gap: 0.4rem;
+      opacity: 0.32;
+      transition: opacity 180ms ease;
+    }
+
+    .controls:hover,
+    .controls:focus-within {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .controls {
+        opacity: 0.65;
+      }
+    }
+
+    .controls button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--control-bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.36rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .controls button:hover {
+      background: var(--control-bg-hover);
+      color: var(--fg);
+    }
+
+    .controls button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .is-hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .time {
+        font-size: clamp(2.85rem, 16vw, 4.4rem);
+      }
+
+      .calendar {
+        max-width: 100%;
+        padding: 0.9rem 0.75rem 0.85rem;
+      }
+
+      .cal-weekday,
+      .cal-day {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .controls {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 0.85rem;
+      }
+    }
+
+    @media (max-height: 620px) {
+      main {
+        gap: 0.85rem;
+      }
+
+      .time {
+        font-size: clamp(2.6rem, 11vh, 4.8rem);
+      }
+
+      .calendar {
+        padding: 0.75rem 0.9rem 0.7rem;
+        gap: 0.45rem;
+      }
+
+      .cal-day {
+        height: 1.85rem;
+        width: 1.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      .season-pill,
+      .controls,
+      .controls button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-hidden="true">
+    <canvas id="bg-canvas" width="480" height="480"></canvas>
+  </div>
+
+  <main aria-label="Clock and Iranian calendar">
+    <section class="clock-block">
+      <time class="time" id="time" aria-live="off">
+        <span id="hours">۰۰</span><span class="colon">:</span><span id="minutes">۰۰</span><span class="seconds" id="seconds">۰۰</span><span class="period is-hidden" id="period">AM</span>
+      </time>
+      <div class="dates">
+        <p class="date-primary" id="date-primary" dir="rtl" lang="fa"></p>
+        <p class="date-secondary" id="date-secondary" dir="ltr" lang="en"></p>
+      </div>
+    </section>
+
+    <section class="calendar is-fa" id="calendar" dir="rtl" lang="fa" aria-label="Persian monthly calendar">
+      <div class="cal-header">
+        <span class="cal-title" id="cal-title"></span>
+        <button type="button" class="season-pill" id="season-pill" title="Click to preview seasons or keep Auto"></button>
+      </div>
+      <div class="cal-weekdays" id="cal-weekdays"></div>
+      <div class="cal-days" id="cal-days"></div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Display options">
+    <button type="button" id="toggle-format" title="Switch 12/24-hour format">24H</button>
+    <button type="button" id="toggle-seconds" title="Toggle seconds">Sec</button>
+    <button type="button" id="toggle-lang" title="Switch Persian / English calendar">FA</button>
+    <button type="button" id="toggle-theme" title="Switch light/dark theme">Auto</button>
+  </nav>
+
+  <script>
+    (function () {
+      const storageKey = "minimal-clock-prefs-v3";
+      const defaults = {
+        use24h: true,
+        showSeconds: true,
+        lang: "fa",
+        seasonMode: "auto",
+        theme: "auto"
+      };
+
+      const seasonLabels = {
+        spring: { fa: "بهار", en: "Spring" },
+        summer: { fa: "تابستان", en: "Summer" },
+        autumn: { fa: "پاییز", en: "Autumn" },
+        winter: { fa: "زمستان", en: "Winter" }
+      };
+
+      const seasonPalettes = {
+        spring: { dark: "#7db48b", light: "#4c7c59", moteDark: "#f2c6d7", moteLight: "#b8708b" },
+        summer: { dark: "#d9aa5b", light: "#a6762c", moteDark: "#fae1a0", moteLight: "#c9963e" },
+        autumn: { dark: "#d18666", light: "#9c563a", moteDark: "#e39e72", moteLight: "#9c563a" },
+        winter: { dark: "#6ea8f0", light: "#2f65a3", moteDark: "#a8d0ff", moteLight: "#3b76ba" }
+      };
+
+      const weekdaysFa = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+      const weekdaysEn = ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"];
+      const faDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+
+      function toFaDigits(str) {
+        return str.replace(/\d/g, (d) => faDigits[d]);
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          return raw ? { ...defaults, ...JSON.parse(raw) } : { ...defaults };
+        } catch {
+          return { ...defaults };
+        }
+      }
+
+      function savePrefs(p) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(p));
+        } catch {
+          // ignore
+        }
+      }
+
+      const prefs = loadPrefs();
+      const timeEl = document.getElementById("time");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const periodEl = document.getElementById("period");
+      const datePrimaryEl = document.getElementById("date-primary");
+      const dateSecondaryEl = document.getElementById("date-secondary");
+      const calendarEl = document.getElementById("calendar");
+      const calTitleEl = document.getElementById("cal-title");
+      const seasonPillEl = document.getElementById("season-pill");
+      const calWeekdaysEl = document.getElementById("cal-weekdays");
+      const calDaysEl = document.getElementById("cal-days");
+
+      const formatBtn = document.getElementById("toggle-format");
+      const secondsBtn = document.getElementById("toggle-seconds");
+      const langBtn = document.getElementById("toggle-lang");
+      const themeBtn = document.getElementById("toggle-theme");
+
+      const faNumFmt = new Intl.NumberFormat("fa-IR", { useGrouping: false });
+      const gregWeekdayFmt = new Intl.DateTimeFormat("en-US", { weekday: "long" });
+      const gregDateFmt = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
+      const persianNumFmt = new Intl.DateTimeFormat("en-u-ca-persian", { year: "numeric", month: "numeric", day: "numeric" });
+      const faPersianFmt = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      const enPersianFmt = new Intl.DateTimeFormat("en-u-ca-persian", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
+      function partMap(fmt, date) {
+        const out = {};
+        for (const p of fmt.formatToParts(date)) out[p.type] = p.value;
+        return out;
+      }
+
+      function getPersianParts(date) {
+        const p = partMap(persianNumFmt, date);
+        return { year: Number(p.year), month: Number(p.month), day: Number(p.day) };
+      }
+
+      function getSeasonForMonth(month) {
+        if (month <= 3) return "spring";
+        if (month <= 6) return "summer";
+        if (month <= 9) return "autumn";
+        return "winter";
+      }
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function isDarkMode() {
+        if (prefs.theme === "dark") return true;
+        if (prefs.theme === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      // ---------- Ultra-light cached 2D Canvas analog clock & seasonal ring ----------
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      const SIZE = 480;
+      const C = SIZE / 2;
+
+      const staticLayer = document.createElement("canvas");
+      staticLayer.width = SIZE;
+      staticLayer.height = SIZE;
+      const sctx = staticLayer.getContext("2d");
+
+      const MOTES = 36;
+      const motes = Array.from({ length: MOTES }, () => ({
+        x: Math.random() * SIZE,
+        y: Math.random() * SIZE,
+        r: 1.5 + Math.random() * 2.8,
+        speed: 0.4 + Math.random() * 0.85,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      let activeSeason = "winter";
+      let cachedTotalDays = 30;
+      let cachedPersian = getPersianParts(new Date());
+
+      function rebuildStaticDial() {
+        const dark = isDarkMode();
+        const pal = seasonPalettes[activeSeason];
+        const accent = dark ? pal.dark : pal.light;
+        const fg = dark ? "rgba(234,240,246," : "rgba(27,32,38,";
+        const months = ["spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter", "winter", "winter"];
+
+        sctx.clearRect(0, 0, SIZE, SIZE);
+
+        // 12-month Iranian seasonal ring
+        const gap = 0.055;
+        const span = (Math.PI * 2) / 12 - gap;
+        const outerR = 214;
+        for (let m = 1; m <= 12; m++) {
+          const start = -Math.PI / 2 + (m - 1) * ((Math.PI * 2) / 12) + gap / 2;
+          const isCur = m === cachedPersian.month;
+          const isSeason = months[m - 1] === activeSeason;
+          sctx.beginPath();
+          sctx.arc(C, C, outerR, start, start + span);
+          sctx.strokeStyle = dark ? seasonPalettes[months[m - 1]].dark : seasonPalettes[months[m - 1]].light;
+          sctx.globalAlpha = isCur ? 0.92 : isSeason ? 0.34 : 0.14;
+          sctx.lineWidth = isCur ? 9 : 6;
+          sctx.lineCap = "butt";
+          sctx.stroke();
+        }
+
+        // Day ticks for the current Persian month
+        const dayR = 186;
+        for (let d = 1; d <= cachedTotalDays; d++) {
+          const a = -Math.PI / 2 + ((d - 1) / cachedTotalDays) * Math.PI * 2;
+          const isToday = d === cachedPersian.day;
+          const len = isToday ? 16 : 8;
+          sctx.beginPath();
+          sctx.moveTo(C + Math.cos(a) * (dayR - len / 2), C + Math.sin(a) * (dayR - len / 2));
+          sctx.lineTo(C + Math.cos(a) * (dayR + len / 2), C + Math.sin(a) * (dayR + len / 2));
+          sctx.strokeStyle = accent;
+          sctx.globalAlpha = isToday ? 0.95 : d < cachedPersian.day ? 0.45 : 0.16;
+          sctx.lineWidth = isToday ? 4 : 1.6;
+          sctx.stroke();
+        }
+
+        // Subtle inner clock face ring
+        sctx.beginPath();
+        sctx.arc(C, C, 150, 0, Math.PI * 2);
+        sctx.strokeStyle = accent;
+        sctx.globalAlpha = 0.18;
+        sctx.lineWidth = 1.5;
+        sctx.stroke();
+
+        // 12 analog hour ticks
+        for (let h = 0; h < 12; h++) {
+          const a = -Math.PI / 2 + (h / 12) * Math.PI * 2;
+          const major = h % 3 === 0;
+          const inner = major ? 150 : 156;
+          const outer = 166;
+          sctx.beginPath();
+          sctx.moveTo(C + Math.cos(a) * inner, C + Math.sin(a) * inner);
+          sctx.lineTo(C + Math.cos(a) * outer, C + Math.sin(a) * outer);
+          sctx.strokeStyle = fg + (major ? "0.42)" : "0.26)");
+          sctx.globalAlpha = 1;
+          sctx.lineWidth = major ? 3 : 1.5;
+          sctx.stroke();
+        }
+
+        sctx.globalAlpha = 1;
+      }
+
+      function applyTheme() {
+        if (prefs.theme === "light" || prefs.theme === "dark") {
+          document.documentElement.setAttribute("data-theme", prefs.theme);
+          themeBtn.textContent = prefs.theme === "light" ? "Light" : "Dark";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeBtn.textContent = "Auto";
+        }
+      }
+
+      function applyControls() {
+        const isFa = prefs.lang === "fa";
+        document.documentElement.lang = isFa ? "fa" : "en";
+        formatBtn.textContent = prefs.use24h ? "24H" : "12H";
+        secondsBtn.textContent = prefs.showSeconds ? "Sec: On" : "Sec: Off";
+        langBtn.textContent = isFa ? "FA" : "EN";
+        secondsEl.classList.toggle("is-hidden", !prefs.showSeconds);
+        periodEl.classList.toggle("is-hidden", prefs.use24h);
+
+        datePrimaryEl.classList.toggle("is-en", !isFa);
+        datePrimaryEl.setAttribute("dir", isFa ? "rtl" : "ltr");
+        datePrimaryEl.setAttribute("lang", isFa ? "fa" : "en");
+
+        calendarEl.classList.toggle("is-fa", isFa);
+        calendarEl.classList.toggle("is-en", !isFa);
+        calendarEl.setAttribute("dir", isFa ? "rtl" : "ltr");
+        calendarEl.setAttribute("lang", isFa ? "fa" : "en");
+        applyTheme();
+      }
+
+      function renderCalendar(now) {
+        const isFa = prefs.lang === "fa";
+        const cur = getPersianParts(now);
+        cachedPersian = cur;
+        activeSeason = prefs.seasonMode === "auto" ? getSeasonForMonth(cur.month) : prefs.seasonMode;
+        document.documentElement.setAttribute("data-season", activeSeason);
+
+        const label = seasonLabels[activeSeason][prefs.lang];
+        seasonPillEl.textContent = prefs.seasonMode === "auto" ? label : `${label} · ${isFa ? "دستی" : "Pin"}`;
+
+        const textParts = partMap(isFa ? faPersianFmt : enPersianFmt, now);
+
+        datePrimaryEl.replaceChildren(
+          document.createTextNode(textParts.weekday || ""),
+          Object.assign(document.createElement("span"), { className: "sep", textContent: "·" }),
+          document.createTextNode(`${textParts.day} ${textParts.month} ${textParts.year}`)
+        );
+
+        dateSecondaryEl.replaceChildren(
+          document.createTextNode(gregWeekdayFmt.format(now)),
+          Object.assign(document.createElement("span"), { className: "sep", textContent: "·" }),
+          document.createTextNode(gregDateFmt.format(now))
+        );
+
+        calTitleEl.textContent = `${textParts.month} ${textParts.year}`;
+
+        const headers = isFa ? weekdaysFa : weekdaysEn;
+        calWeekdaysEl.replaceChildren(
+          ...headers.map((lbl, idx) => {
+            const el = document.createElement("span");
+            el.className = "cal-weekday" + (idx === 6 ? " is-friday" : "");
+            el.textContent = lbl;
+            return el;
+          })
+        );
+
+        const firstDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (cur.day - 1), 12, 0, 0);
+        const satOffset = (firstDay.getDay() + 1) % 7;
+
+        const cells = [];
+        for (let i = 0; i < satOffset; i++) {
+          const empty = document.createElement("span");
+          empty.className = "cal-day is-empty";
+          empty.setAttribute("aria-hidden", "true");
+          cells.push(empty);
+        }
+
+        let total = 0;
+        for (let i = 0; i < 32; i++) {
+          const dt = new Date(firstDay.getFullYear(), firstDay.getMonth(), firstDay.getDate() + i, 12, 0, 0);
+          const p = getPersianParts(dt);
+          if (p.month !== cur.month) break;
+          total++;
+          const col = (satOffset + i) % 7;
+          const cell = document.createElement("span");
+          cell.className = "cal-day" + (col === 6 ? " is-friday" : "") + (p.day === cur.day ? " is-today" : "");
+          cell.textContent = isFa ? faNumFmt.format(p.day) : String(p.day);
+          if (p.day === cur.day) cell.setAttribute("aria-current", "date");
+          cells.push(cell);
+        }
+        cachedTotalDays = total;
+        calDaysEl.replaceChildren(...cells);
+        rebuildStaticDial();
+      }
+
+      let lastDateKey = "";
+
+      function renderDigitalClock() {
+        const now = new Date();
+        let h = now.getHours();
+        const m = now.getMinutes();
+        const s = now.getSeconds();
+
+        if (!prefs.use24h) {
+          periodEl.textContent = h >= 12 ? "PM" : "AM";
+          h = h % 12 || 12;
+        }
+
+        const hh = pad(h);
+        const mm = pad(m);
+        const ss = pad(s);
+        const useFa = prefs.lang === "fa";
+
+        hoursEl.textContent = useFa ? toFaDigits(hh) : hh;
+        minutesEl.textContent = useFa ? toFaDigits(mm) : mm;
+        secondsEl.textContent = useFa ? toFaDigits(ss) : ss;
+
+        timeEl.setAttribute("datetime", now.toISOString());
+        document.title = prefs.use24h ? `${hh}:${mm}` : `${hh}:${mm} ${periodEl.textContent}`;
+
+        const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${prefs.lang}-${prefs.seasonMode}`;
+        if (dateKey !== lastDateKey) {
+          lastDateKey = dateKey;
+          renderCalendar(now);
+        }
+      }
+
+      let timerId;
+      function scheduleTick() {
+        clearTimeout(timerId);
+        renderDigitalClock();
+        timerId = setTimeout(scheduleTick, 1000 - (Date.now() % 1000) + 8);
+      }
+
+      // GPU-composited pointer parallax + lightweight 2D canvas loop
+      const pointer = { x: 0, y: 0 };
+      const smooth = { x: 0, y: 0 };
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = (e.clientX / window.innerWidth - 0.5) * 2;
+        pointer.y = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      let rafId;
+      let lastPerf = performance.now();
+
+      function drawHand(angle, length, width, color, alpha) {
+        ctx.save();
+        ctx.translate(C, C);
+        ctx.rotate(angle);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, length * 0.14);
+        ctx.lineTo(0, -length);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function animate(perf) {
+        const dt = Math.min((perf - lastPerf) / 1000, 0.05);
+        lastPerf = perf;
+        const t = perf * 0.001;
+        const dark = isDarkMode();
+        const pal = seasonPalettes[activeSeason];
+        const accent = dark ? pal.dark : pal.light;
+        const handFg = dark ? "#eaf0f6" : "#1b2026";
+        const moteColor = dark ? pal.moteDark : pal.moteLight;
+
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        ctx.drawImage(staticLayer, 0, 0);
+
+        // Live analog hands
+        const now = new Date();
+        const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+        const min = now.getMinutes() + sec / 60;
+        const hr = (now.getHours() % 12) + min / 60;
+
+        drawHand((hr / 12) * Math.PI * 2, 92, 6, handFg, dark ? 0.42 : 0.3);
+        drawHand((min / 60) * Math.PI * 2, 130, 3.6, handFg, dark ? 0.52 : 0.36);
+        drawHand((sec / 60) * Math.PI * 2, 146, 1.8, accent, dark ? 0.85 : 0.72);
+
+        ctx.beginPath();
+        ctx.arc(C, C, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.9;
+        ctx.fill();
+
+        // Lightweight drifting seasonal motes
+        if (!reducedMotion) {
+          const dir = activeSeason === "spring" || activeSeason === "summer" ? -1 : 1;
+          ctx.fillStyle = moteColor;
+          ctx.globalAlpha = dark ? 0.52 : 0.34;
+          for (let i = 0; i < MOTES; i++) {
+            const m = motes[i];
+            m.y += 14 * m.speed * dir * dt;
+            m.x += Math.sin(t * 0.6 + m.phase) * 7 * dt;
+            if (m.y > SIZE + 6) m.y = -6;
+            if (m.y < -6) m.y = SIZE + 6;
+            if (m.x > SIZE + 6) m.x = -6;
+            if (m.x < -6) m.x = SIZE + 6;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Pure GPU CSS 3D tilt following cursor
+          const k = 1 - Math.exp(-dt * 4.8);
+          smooth.x += (pointer.x - smooth.x) * k;
+          smooth.y += (pointer.y - smooth.y) * k;
+          const rx = (8 - smooth.y * 16 + Math.sin(t * 0.32) * 1.2).toFixed(2);
+          const ry = (smooth.x * 18 + Math.cos(t * 0.24) * 1.5).toFixed(2);
+          const tx = (smooth.x * 20).toFixed(1);
+          const ty = (smooth.y * 14).toFixed(1);
+          canvas.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(${tx}px, ${ty}px, 0)`;
+        }
+        ctx.globalAlpha = 1;
+
+        if (!reducedMotion) rafId = requestAnimationFrame(animate);
+      }
+
+      formatBtn.addEventListener("click", () => {
+        prefs.use24h = !prefs.use24h;
+        savePrefs(prefs);
+        applyControls();
+        renderDigitalClock();
+      });
+
+      secondsBtn.addEventListener("click", () => {
+        prefs.showSeconds = !prefs.showSeconds;
+        savePrefs(prefs);
+        applyControls();
+        renderDigitalClock();
+      });
+
+      langBtn.addEventListener("click", () => {
+        prefs.lang = prefs.lang === "fa" ? "en" : "fa";
+        savePrefs(prefs);
+        applyControls();
+        renderDigitalClock();
+      });
+
+      seasonPillEl.addEventListener("click", () => {
+        const order = ["auto", "spring", "summer", "autumn", "winter"];
+        prefs.seasonMode = order[(order.indexOf(prefs.seasonMode) + 1) % order.length];
+        savePrefs(prefs);
+        renderDigitalClock();
+      });
+
+      themeBtn.addEventListener("click", () => {
+        const order = ["auto", "light", "dark"];
+        prefs.theme = order[(order.indexOf(prefs.theme) + 1) % order.length];
+        savePrefs(prefs);
+        applyTheme();
+        rebuildStaticDial();
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rebuildStaticDial);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(rafId);
+        } else {
+          scheduleTick();
+          lastPerf = performance.now();
+          if (!reducedMotion) rafId = requestAnimationFrame(animate);
+        }
+      });
+
+      applyControls();
+      scheduleTick();
+      rafId = requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
