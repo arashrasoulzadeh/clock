@@ -559,6 +559,7 @@
     <button type="button" id="toggle-seconds" title="Toggle seconds">Sec</button>
     <button type="button" id="toggle-lang" title="Switch Persian / English calendar">FA</button>
     <button type="button" id="toggle-theme" title="Switch light/dark theme">Auto</button>
+    <button type="button" id="toggle-tilt" class="is-hidden" title="Enable motion sensor tilt">Tilt</button>
   </nav>
 
   <script>
@@ -629,6 +630,7 @@
       const secondsBtn = document.getElementById("toggle-seconds");
       const langBtn = document.getElementById("toggle-lang");
       const themeBtn = document.getElementById("toggle-theme");
+      const tiltBtn = document.getElementById("toggle-tilt");
 
       const faNumFmt = new Intl.NumberFormat("fa-IR", { useGrouping: false });
       const gregWeekdayFmt = new Intl.DateTimeFormat("en-US", { weekday: "long" });
@@ -890,12 +892,67 @@
         timerId = setTimeout(scheduleTick, 1000 - (Date.now() % 1000) + 8);
       }
 
-      // GPU-composited pointer parallax + lightweight 2D canvas loop
+      // GPU-composited pointer + phone gyroscope parallax + lightweight 2D canvas loop
       const pointer = { x: 0, y: 0 };
       const smooth = { x: 0, y: 0 };
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let hasGyro = false;
+      let baseBeta = null;
+      let baseGamma = null;
+
+      function clamp(v, min, max) {
+        return v < min ? min : v > max ? max : v;
+      }
+
+      function onDeviceOrientation(e) {
+        if (e.beta == null || e.gamma == null) return;
+        hasGyro = true;
+        // Calibrate to user's initial natural holding angle
+        if (baseBeta === null || baseGamma === null) {
+          baseBeta = e.beta;
+          baseGamma = e.gamma;
+        }
+        const dGamma = e.gamma - baseGamma;
+        const dBeta = e.beta - baseBeta;
+        // Slowly drift baseline so changing posture stays comfortable
+        baseBeta += dBeta * 0.004;
+        baseGamma += dGamma * 0.004;
+
+        pointer.x = clamp(dGamma / 24, -1, 1);
+        pointer.y = clamp(dBeta / 24, -1, 1);
+      }
+
+      function startGyro() {
+        window.addEventListener("deviceorientation", onDeviceOrientation, { passive: true });
+      }
+
+      const needsGyroPermission =
+        typeof DeviceOrientationEvent !== "undefined" &&
+        typeof DeviceOrientationEvent.requestPermission === "function";
+
+      if (needsGyroPermission) {
+        tiltBtn.classList.remove("is-hidden");
+        tiltBtn.addEventListener("click", async () => {
+          try {
+            const res = await DeviceOrientationEvent.requestPermission();
+            if (res === "granted") {
+              baseBeta = null;
+              baseGamma = null;
+              startGyro();
+              tiltBtn.textContent = "Tilt: On";
+            } else {
+              tiltBtn.textContent = "Tilt: Off";
+            }
+          } catch {
+            tiltBtn.textContent = "Tilt: Off";
+          }
+        });
+      } else if (typeof DeviceOrientationEvent !== "undefined") {
+        startGyro();
+      }
 
       window.addEventListener("pointermove", (e) => {
+        if (hasGyro) return;
         pointer.x = (e.clientX / window.innerWidth - 0.5) * 2;
         pointer.y = (e.clientY / window.innerHeight - 0.5) * 2;
       }, { passive: true });
